@@ -45,7 +45,7 @@ export class OfferEntity {
   restaurantId!: string;
 
   @ManyToOne(() => MenuEntity, (menuItem) => menuItem.offers, { nullable: true })
-  @JoinColumn({ name: "menuItemId" })
+  @JoinColumn({ name: "menu_item_id" })
   menuItem!: MenuEntity | null;
 
   @CreateDateColumn({ name: "created_at", type: "timestamptz" })

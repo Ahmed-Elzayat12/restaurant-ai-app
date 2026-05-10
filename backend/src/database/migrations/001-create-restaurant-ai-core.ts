@@ -1,7 +1,7 @@
 import type { MigrationInterface, QueryRunner } from "typeorm";
 
-export class CreateRestaurantAiCore001CreateRestaurantAiCore implements MigrationInterface {
-  name = "CreateRestaurantAiCore001CreateRestaurantAiCore";
+export class CreateRestaurantAiCore1746883200000 implements MigrationInterface {
+  name = "CreateRestaurantAiCore1746883200000";
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS "pgcrypto";`);

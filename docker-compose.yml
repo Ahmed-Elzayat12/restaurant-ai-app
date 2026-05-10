@@ -1,0 +1,21 @@
+services:
+  restaurant-ai-postgres:
+    image: postgres:15-alpine
+    container_name: restaurant-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: restaurant_ai
+      POSTGRES_USER: restaurant_ai
+      POSTGRES_PASSWORD: restaurant_ai
+    ports:
+      - "5434:5432"
+    volumes:
+      - restaurant-ai-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U restaurant_ai -d restaurant_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  restaurant-ai-postgres-data:
